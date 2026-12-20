@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send a Christmas Gift Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c3103f;--deep:#6b0f2a;--cream:#fff4e6;--pink:#e23b5e;--script:'Great Vibes',cursive;--type:'Special Elite',monospace;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--serif);color:#3a1620;background:radial-gradient(ellipse at 50% 0,rgba(255,90,120,.3),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160'%3E%3Cg fill='none' stroke='%23b83a5c' stroke-width='2.2' opacity='.55'%3E%3Cpath d='M60 18C38 45 38 70 60 92C82 70 82 45 60 18Z'/%3E%3Cpath d='M60 92C30 92 20 72 8 60C30 58 46 70 60 92Z'/%3E%3Cpath d='M60 92C90 92 100 72 112 60C90 58 74 70 60 92Z'/%3E%3Cpath d='M60 92V142M38 122Q60 108 82 122'/%3E%3C/g%3E%3C/svg%3E"),var(--deep);background-size:auto,120px 160px,auto;background-attachment:fixed;animation:drift 60s linear infinite}
+@keyframes drift{to{background-position:0 0,240px 320px,0 0}}
+@keyframes breathe{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.07) rotate(1.4deg)}}
+@keyframes pulse{0%,100%{transform:scale(.88)}50%{transform:scale(1.2) rotate(-6deg)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hide{display:none!important}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:30}
+#lights{position:fixed;top:0;left:0;right:0;height:40px;z-index:35;pointer-events:none;display:flex;justify-content:space-around;overflow:hidden}
+#lights i{width:11px;height:16px;border-radius:50%;margin-top:14px;animation:twinkle 1.6s ease-in-out infinite;box-shadow:0 0 12px currentColor;background:currentColor}
+
+/* ---------- FORM ---------- */
+main{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:70px 18px 50px}
+h1{font:400 clamp(44px,8vw,84px)/1.05 var(--script);color:#fff;text-align:center;text-shadow:0 0 28px rgba(255,200,210,.6),0 4px 0 rgba(90,0,25,.5)}
+.sub{text-align:center;color:#ffd9e0;font:15px var(--type);letter-spacing:2px;margin:6px 0 26px}
+.deco{position:absolute;font-size:56px;animation:breathe 4s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.card{background:var(--cream);border-radius:22px;padding:30px clamp(18px,4vw,40px);box-shadow:0 24px 60px rgba(0,0,0,.5);border:6px double var(--pink);position:relative}
+.fld{margin-bottom:18px}
+label,.lbl{display:block;font:600 15px var(--serif);color:#8a1736;margin-bottom:6px}
+label small,.lbl small{font:12px var(--type);color:#a46a76;margin-left:6px}
+input,textarea{width:100%;padding:13px 14px;border:2px solid #efb4c0;border-radius:12px;background:#fff;font:16px var(--serif);color:#3a1620;transition:border .2s,box-shadow .2s,transform .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 4px rgba(195,16,63,.15);transform:scale(1.01)}
+textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type);font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.err{color:#c3103f;font:12px var(--type);margin-top:5px;min-height:15px}
+.invalid{border-color:#c3103f!important}
+.tones{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{padding:8px 14px;border-radius:30px;border:2px solid #efb4c0;background:#fff;font:14px var(--serif);cursor:pointer;transition:transform .25s cubic-bezier(.2,1.5,.4,1),background .2s}
+.chip:hover{transform:scale(1.1)}.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.btn{border:0;border-radius:30px;padding:12px 20px;font:600 15px var(--serif);cursor:pointer;transition:transform .25s cubic-bezier(.2,1.5,.4,1),box-shadow .2s}
+.btn:hover{transform:scale(1.07)}.btn:active{transform:scale(.95)}.btn[disabled]{opacity:.6;cursor:wait}
+.ai{background:linear-gradient(135deg,#2f7d4f,#1f5c38);color:#fff}
+.ghost{background:#fbe0e6;color:#8a1736}
+.main-btn{width:100%;padding:17px;font-size:20px;background:linear-gradient(135deg,var(--pink),#b0123f);color:#fff;box-shadow:0 10px 22px rgba(150,0,40,.45)}
+.count{font:12px var(--type);color:#a46a76}
+.note{font:12px var(--type);color:#a46a76;text-align:center;margin-top:12px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.slots{grid-template-columns:repeat(2,1fr)}}
+.slot{position:relative;aspect-ratio:1;border:2px dashed #e08ea1;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:#b04a62;font:13px var(--type);text-align:center;overflow:hidden;transition:transform .25s cubic-bezier(.2,1.5,.4,1)}
+.slot:hover{transform:scale(1.05) rotate(-1deg)}
+.slot i{font:normal 30px/1 var(--serif)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .sz{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font:11px var(--type);padding:2px 7px;border-radius:10px}
+.slot .rm{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(195,16,63,.9);color:#fff;cursor:pointer;font-size:14px;line-height:1}
+.slot.req{border-color:#c3103f}
+.slot.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ---------- VIEWER ---------- */
+#viewer{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#5a0a22,#2a030d)}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#6b0f2a;box-shadow:0 0 80px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:scale(1.06);transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.3,1);overflow:hidden}
+.slide.on{opacity:1;pointer-events:auto;transform:scale(1)}
+.slide:not(.on) .b{animation-play-state:paused}
+.pc{position:absolute}
+.b{width:100%;height:100%;animation:breathe var(--d,4s) ease-in-out infinite}
+.pulse>.b{animation-name:pulse}
+.pol{background:#fff;padding:10px 10px 42px;box-shadow:0 12px 28px rgba(0,0,0,.4);height:100%;position:relative}
+.pol img{width:100%;height:100%;object-fit:cover;display:block;background:#f6d7de}
+.pol small{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:28px var(--script);color:#b02248}
+.sticker{font-size:64px;line-height:1;text-align:center;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.script{font-family:var(--script)}
+.tape{position:absolute;width:100px;height:28px;background:rgba(255,230,140,.7);box-shadow:0 2px 4px rgba(0,0,0,.2);z-index:3}
+#nav{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:45}
+#nav button{border:0;border-radius:30px;padding:10px 22px;font:600 15px var(--serif);cursor:pointer;background:#fff4e6;color:#8a1736;transition:transform .25s cubic-bezier(.2,1.5,.4,1)}
+#nav button:hover:not([disabled]){transform:scale(1.1)}#nav button[disabled]{opacity:.35;cursor:default}
+#dots{display:flex;gap:8px}#dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}#dots i.on{background:#fff;transform:scale(1.5)}
+
+/* ---------- PAY SHEET (appears after the last slide) ---------- */
+#sheet{position:fixed;left:50%;bottom:64px;width:min(560px,94vw);max-height:62vh;overflow:auto;transform:translate(-50%,130%);transition:transform .8s cubic-bezier(.2,1.2,.3,1);background:var(--cream);border-radius:22px 22px 18px 18px;padding:18px 22px 20px;box-shadow:0 -10px 50px rgba(0,0,0,.5);border:4px double var(--pink);z-index:40}
+#sheet.open{transform:translate(-50%,0)}
+#sheet h3{font:400 38px var(--script);color:var(--red);text-align:center;line-height:1.1}
+.offer{background:#e8f5ec;border:2px dashed #2f7d4f;border-radius:12px;padding:9px 12px;margin:8px 0 12px;font:13px var(--type);color:#1f5c38;text-align:center}
+.offer b{background:#fff;padding:2px 9px;border-radius:8px;letter-spacing:2px;cursor:pointer}
+.coupon{display:flex;gap:8px}.coupon input{text-transform:uppercase;letter-spacing:2px;font-family:var(--type);padding:10px 12px}
+.msg{font:12.5px var(--type);margin:5px 0;min-height:17px}.ok{color:#1f7a3f}.bad{color:#c3103f}
+.sum{background:#fff;border-radius:12px;padding:10px 14px;margin:8px 0 12px;border:2px solid #f3c6d0}
+.sum div{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}
+.sum .tot{border-top:2px dashed #efb4c0;margin-top:5px;padding-top:8px;font:900 24px var(--serif);color:var(--red)}
+.sum .disc{color:#1f7a3f}
+
+/* ---------- DONE ---------- */
+#doneView{text-align:center}
+#doneView h2{font:400 66px var(--script);color:var(--red);line-height:1.1}
+#qr{display:inline-block;background:#fff;padding:14px;border-radius:16px;border:3px solid var(--pink);margin:14px 0;min-width:120px;min-height:120px}
+.link{background:#fff;border:2px dashed var(--pink);border-radius:12px;padding:12px;margin:8px auto 14px;max-width:600px;word-break:break-all;font:13px var(--type)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#toast{position:fixed;left:50%;top:60px;transform:translate(-50%,-140px);background:#2a030d;color:#fff;font:14px var(--type);padding:12px 22px;border-radius:30px;z-index:80;transition:transform .5s cubic-bezier(.2,1.3,.4,1);max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+<!-- =====================================================================
+ FLOW
+   1. Form  (name, message, 3–6 photos auto-shrunk to < 5 KB each) — no payment here
+   2. Preview of the gift website (animated slides)
+   3. Payment panel slides up only on the LAST slide of the website
+   4. After payment: unique link + QR code
+   Opening  <this-file>?id=<order-id>  shows the finished gift (no payment).
+   Keys live in CONFIG near the bottom of this file.
+ ===================================================================== -->
+<canvas id="snow"></canvas><div id="lights"></div>
+
+<main id="formView">
+  <span class="deco" style="left:2%;top:80px">🎄</span><span class="deco" style="right:3%;top:90px;animation-delay:-1s">🎁</span>
+  <h1>Send a Christmas Gift</h1>
+  <p class="sub">✦ A LITTLE WEBSITE, MADE JUST FOR THEM ✦</p>
+  <form class="card" id="form" novalidate>
+    <div class="row">
+      <div class="fld"><label for="to">Who is it for? <small>(their name)</small></label><input id="to" maxlength="40" placeholder="e.g. Aanya" autocomplete="off"><div class="err" id="eTo"></div></div>
+      <div class="fld"><label for="from">Your name</label><input id="from" maxlength="40" placeholder="e.g. Rohan" autocomplete="name"><div class="err" id="eFrom"></div></div>
+    </div>
+    <div class="fld"><label for="email">Your email <small>(your gift link is sent here)</small></label><input id="email" type="email" placeholder="you@example.com" autocomplete="email"><div class="err" id="eEmail"></div></div>
+
+    <div class="fld">
+      <label for="text">A sweet message <small>(write your own, or let AI help)</small></label>
+      <div class="tones" id="tones"></div>
+      <textarea id="text" maxlength="400" placeholder="Write something from the heart…"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn ai" id="aiBtn">✨ Write it for me</button><span class="count" id="count">0 / 400</span></div>
+      <div class="err" id="eText"></div>
+    </div>
+
+    <div class="fld">
+      <div class="lbl">Your photos <small>(add at least 3, up to 6 — each is shrunk to under 5 KB automatically)</small></div>
+      <div class="slots" id="slots"></div>
+      <div class="err" id="ePhotos"></div>
+    </div>
+
+    <button class="btn main-btn" type="submit">Preview my gift website 🎄</button>
+    <p class="note">You'll see the whole website first. Payment only appears at the end of it.</p>
+  </form>
+</main>
+
+<div id="viewer" class="hide">
+  <div id="stage"></div>
+  <div id="nav"><button id="back">‹ Back</button><div id="dots"></div><button id="next">Next ›</button><button id="edit" class="hide">✎ Edit</button></div>
+  <div id="sheet">
+    <h3>Love it? Send it 🎁</h3>
+    <div class="offer">Festive offer: use code <b id="offerCode" title="Tap to apply"></b> for 50% off</div>
+    <div class="coupon"><input id="code" maxlength="20" placeholder="DISCOUNT CODE" autocomplete="off"><button class="btn ghost" id="applyBtn" type="button">Apply</button></div>
+    <div class="msg" id="cMsg"></div>
+    <div class="sum">
+      <div><span>Christmas gift website</span><span id="sPrice"></span></div>
+      <div class="disc" id="sDiscRow" style="display:none"><span id="sDiscLbl"></span><span id="sDisc"></span></div>
+      <div class="tot"><span>Total</span><span id="sTotal"></span></div>
+    </div>
+    <button class="btn main-btn" id="payBtn" type="button"></button>
+    <p class="note">Secure payment by Razorpay · your unique link and QR appear right after</p>
+  </div>
+</div>
+
+<main id="doneView" class="hide">
+  <div class="card">
+    <h2>It's ready! 🎄</h2>
+    <p id="doneTxt" style="font-size:18px;margin-top:6px"></p>
+    <div id="qr"></div>
+    <div class="link" id="doneLink"></div>
+    <div class="acts"><button class="btn ghost" id="copyBtn" type="button">Copy link</button><button class="btn ghost" id="dlBtn" type="button">Download QR</button><button class="btn ai" id="openBtn" type="button">Open gift</button><button class="btn ghost" id="againBtn" type="button">Send another</button></div>
+  </div>
+</main>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* =====================================================================
+   SUPABASE SQL — Supabase → SQL Editor → run once
+   ---------------------------------------------------------------------
+   create table gift_orders (
+     id uuid primary key,
+     created_at timestamptz default now(),
+     recipient_name text not null,
+     sender_name text not null,
+     sender_email text not null,
+     message text not null,
+     photos jsonb not null,                 -- array of tiny data:image/jpeg URIs
+     coupon text,
+     amount_paise int not null,
+     razorpay_payment_id text,
+     status text not null default 'paid'    -- 'paid' | 'free'
+   );
+   alter table gift_orders enable row level security;
+   create policy "visitors can place orders" on gift_orders for insert to anon
+     with check (jsonb_array_length(photos) between 3 and 6);
+   -- (no SELECT policy on purpose: emails stay private)
+
+   -- the unique link reads ONLY the gift content, by its unguessable id:
+   create function get_gift(p_id uuid) returns table(recipient_name text, sender_name text, message text, photos jsonb)
+     language sql security definer as $$
+       select recipient_name, sender_name, message, photos from gift_orders where id = p_id $$;
+   grant execute on function get_gift(uuid) to anon;
+
+   -- coupons kept on the server (so a 100% code can't be read from page source)
+   create table coupons (code text primary key, percent int not null check (percent between 0 and 100),
+                         active boolean default true, max_uses int, used int default 0);
+   insert into coupons(code,percent) values ('XMAS10',10),('XMAS25',25),('XMAS50',50),('XMAS75',75),('XMAS100',100);
+   alter table coupons enable row level security;
+   create function validate_coupon(p_code text) returns int language sql security definer as $$
+     select percent from coupons where code = upper(trim(p_code)) and active and (max_uses is null or used < max_uses) $$;
+   grant execute on function validate_coupon(text) to anon;
+   ===================================================================== */
+const CONFIG = {
+  PRICE_RUPEES: 199,
+  MIN_PHOTOS: 3, MAX_PHOTOS: 6, MAX_PHOTO_BYTES: 4900,     // every photo is squeezed under 5 KB
+
+  /* ---------- SUPABASE (paste yours) ---------- */
+  supabase: {
+    url:     "https://YOUR-PROJECT-REF.supabase.co",       // <— YOUR PROJECT URL
+    anonKey: "YOUR_SUPABASE_ANON_PUBLIC_KEY",              // <— YOUR ANON (public) KEY
+    ordersTable: "gift_orders"
+  },
+
+  /* ---------- RAZORPAY (paste yours) ---------- */
+  razorpay: {
+    keyId: "rzp_test_XXXXXXXXXXXXXX",                      // <— YOUR PUBLIC KEY ID (never the secret)
+    currency: "INR",
+    businessName: "Your Studio",
+    description: "Christmas gift website",
+    themeColor: "#c3103f",
+    orderEndpoint: ""                                      // <— optional: your server URL that creates a Razorpay order
+  },
+
+  /* Base address used for the unique link + QR. Leave "" to use this page's own address. */
+  giftSiteUrl: "",
+
+  /* Optional AI writer: your server / Supabase Edge Function. POST {to,from,tone} -> {message}.
+     Never put an AI key in this file. Empty = built-in message writer. */
+  aiEndpoint: "",
+
+  /* ---------- DISCOUNT CODES ----------
+     XMAS10 → 10%   XMAS25 → 25%   XMAS50 → 50% (shown on the page)
+     XMAS75 → 75%   XMAS100 → 100% (free — keep private)
+     Local list = quick start (visible in page source). For real use set
+     useLocalCoupons:false so only the Supabase validate_coupon() decides. */
+  useLocalCoupons: true,
+  publicOfferCode: "XMAS50",
+  coupons: { XMAS10:10, XMAS25:25, XMAS50:50, XMAS75:75, XMAS100:100 }
+};
+
+/* ============================ helpers ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=p=>"₹"+(p/100).toFixed(2);
+const BASE=CONFIG.PRICE_RUPEES*100;
+const isSet=(v,ph)=>v&&!ph.test(v);
+const sbReady=()=>isSet(CONFIG.supabase.url,/YOUR-PROJECT/)&&isSet(CONFIG.supabase.anonKey,/YOUR_SUPABASE/);
+const rzReady=()=>isSet(CONFIG.razorpay.keyId,/X{4,}/);
+const sb=sbReady()&&window.supabase?window.supabase.createClient(CONFIG.supabase.url,CONFIG.supabase.anonKey):null;
+const JPEG=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.style.transform="translate(-50%,0)";clearTimeout(tt);tt=setTimeout(()=>t.style.transform="translate(-50%,-140px)",4500)}
+const EM=["🎄","⭐","❄️","🎁","❤️","🔔"];
+function burst(n){for(let i=0;i<n;i++){const e=document.createElement("span");e.textContent=EM[i%6];e.style.cssText=`position:fixed;left:50%;top:45%;z-index:90;font-size:${18+Math.random()*24}px;pointer-events:none`;document.body.appendChild(e);const a=Math.random()*6.28,d=150+Math.random()*420;e.animate([{transform:"translate(0,0) scale(.2)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*720}deg) scale(1.2)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+260}px) scale(.5)`,opacity:0}],{duration:1500+Math.random()*700,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=()=>e.remove()}}
+
+/* ============================ message writer ============================ */
+let tone="romantic";
+const TONES={romantic:"💕 Romantic",friendly:"🤝 Friendly",funny:"😄 Funny",family:"🏡 Family"};
+const BANK={
+ romantic:["{to}, you are my favourite part of every Christmas. Thank you for being my warmth in the coldest season. I love you more than all the lights on the tree. — {from}","Dear {to}, if I could wrap one gift for you, it would be every little moment we've shared this year. Merry Christmas, my love. — {from}","{to}, you make ordinary days feel like December magic. Here's to many more winters beside you. — {from}"],
+ friendly:["Hey {to}! Thank you for being such a bright light this year. Wishing you a Christmas full of laughter, cookies and cozy moments. — {from}","{to}, you're one of the best things that happened to me this year. Merry Christmas, and may the next one be even better! — {from}","Dear {to}, thanks for always being there. I hope this season brings you all the joy you give to others. — {from}"],
+ funny:["{to}, I thought about getting you socks, but a whole website felt more dramatic. Merry Christmas — you're stuck with me! — {from}","Dear {to}, you're on my nice list, mostly because I'm the one writing it. Merry Christmas! — {from}","{to}, I'd share my last cookie with you. Maybe. Okay, half. Merry Christmas! — {from}"],
+ family:["Dear {to}, home is wherever you are. Thank you for every hug, every story and every Christmas dinner. Love you always. — {from}","{to}, you've filled our lives with so much love. Wishing you a Christmas as warm as you make everyone feel. — {from}","Merry Christmas, {to}! Another year, another reason I'm grateful for you. Can't wait to celebrate together. — {from}"]};
+Object.entries(TONES).forEach(([k,v])=>{const b=document.createElement("button");b.type="button";b.className="chip"+(k===tone?" on":"");b.textContent=v;b.onclick=()=>{tone=k;$$(".chip").forEach(c=>c.classList.remove("on"));b.classList.add("on")};$("#tones").appendChild(b)});
+function updateCount(){$("#count").textContent=$("#text").value.length+" / 400"}
+$("#text").addEventListener("input",updateCount);
+$("#aiBtn").onclick=async()=>{
+  const to=$("#to").value.trim()||"you",from=$("#from").value.trim()||"someone who loves you",btn=$("#aiBtn");
+  btn.disabled=true;btn.textContent="✨ Writing…";let msg="";
+  if(CONFIG.aiEndpoint){try{const r=await fetch(CONFIG.aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({to,from,tone})});msg=String((await r.json()).message||"")}catch(e){}}
+  if(!msg){const p=BANK[tone];msg=p[Math.floor(Math.random()*p.length)].replace(/\{to\}/g,()=>to).replace(/\{from\}/g,()=>from)}
+  msg=msg.slice(0,400);const ta=$("#text");let i=0;ta.value="";(function t(){ta.value=msg.slice(0,++i);updateCount();if(i<msg.length)setTimeout(t,14);else{btn.disabled=false;btn.textContent="✨ Write another"}})();
+};
+
+/* ============================ photos → under 5 KB ============================ */
+const photos=Array(CONFIG.MAX_PHOTOS).fill(null);
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("Couldn't read that image. Try a JPG or PNG."))};i.src=u})}
+async function shrink(file){
+  const img=await loadImg(file),limit=CONFIG.MAX_PHOTO_BYTES;
+  for(const dim of [260,220,190,160,140,120,100,84,70,56,44]){          // shrink size step by step…
+    const sc=Math.min(1,dim/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*sc)),h=Math.max(1,Math.round(img.height*sc));
+    const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+    for(const q of [.7,.58,.48,.4,.32,.25,.18,.12]){                      // …and lower quality until it fits
+      const d=c.toDataURL("image/jpeg",q),b64=d.length-23,bytes=Math.floor(b64*3/4)-(d.endsWith("==")?2:d.endsWith("=")?1:0);
+      if(bytes<=limit)return{url:d,bytes};
+    }
+  }
+  throw new Error("That photo couldn't be shrunk enough. Try another one.");
+}
+function drawSlots(){
+  const box=$("#slots");box.innerHTML="";
+  for(let i=0;i<CONFIG.MAX_PHOTOS;i++){
+    const s=document.createElement("div");s.className="slot"+(i<CONFIG.MIN_PHOTOS?" req":"");s.dataset.i=i;
+    if(photos[i]){s.innerHTML=`<img alt=""><span class="sz">${(photos[i].bytes/1024).toFixed(1)} KB</span><button type="button" class="rm" aria-label="Remove">×</button>`;s.querySelector("img").src=photos[i].url;
+      s.querySelector(".rm").onclick=e=>{e.stopPropagation();photos[i]=null;drawSlots()}}
+    else s.innerHTML=`<i>＋</i>Photo ${i+1}${i<CONFIG.MIN_PHOTOS?"<br>(required)":"<br>(optional)"}`;
+    const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.hidden=true;s.appendChild(inp);
+    s.onclick=e=>{if(e.target!==inp)inp.click()};
+    inp.onchange=async()=>{const f=inp.files[0];if(!f)return;s.style.opacity=.5;
+      try{photos[i]=await shrink(f);drawSlots();$$(".slot")[i].animate([{transform:"scale(.5) rotate(-10deg)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:600,easing:"ease-out"})}
+      catch(err){s.style.opacity=1;s.classList.add("bad");toast(err.message)}};
+    box.appendChild(s);
+  }
+}
+drawSlots();
+
+/* ============================ form → preview ============================ */
+let draft=null,percent=0,appliedCode="",mode="preview";
+function validate(){
+  let ok=true;const set=(id,el,msg)=>{$("#"+id).textContent=msg;el.classList.toggle("invalid",!!msg);if(msg)ok=false};
+  set("eTo",$("#to"),$("#to").value.trim()?"":"Please enter their name.");
+  set("eFrom",$("#from"),$("#from").value.trim()?"":"Please enter your name.");
+  set("eEmail",$("#email"),/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value.trim())?"":"Please enter a valid email.");
+  set("eText",$("#text"),$("#text").value.trim().length>=10?"":"Write a short message (or tap “Write it for me”).");
+  const n=photos.filter(Boolean).length;$("#ePhotos").textContent=n>=CONFIG.MIN_PHOTOS?"":`Please add at least ${CONFIG.MIN_PHOTOS} photos (you have ${n}).`;if(n<CONFIG.MIN_PHOTOS)ok=false;
+  return ok;
+}
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();if(!validate()){toast("Please fix the highlighted fields.");return}
+  draft={to:$("#to").value.trim(),from:$("#from").value.trim(),email:$("#email").value.trim(),message:$("#text").value.trim(),photos:photos.filter(Boolean).map(p=>p.url)};
+  openViewer(draft,"preview");
+});
+
+/* ============================ website viewer ============================ */
+const stage=$("#stage"),sheet=$("#sheet");let cur=-1,slides=[],typeT;
+function buildSite(d){
+  const to=esc(d.to),from=esc(d.from),P=d.photos.filter(x=>JPEG.test(x)).slice(0,6),n=P.length;
+  const cap=["us ♥","that day","forever","my favourite","always","❄ ❄"];
+  const pol=(i,w,h,x,y,r)=>`<div class="pc" data-rot="${r}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="pol"><img src="${P[i]}" alt=""><small>${cap[i%6]}</small></div></div>`;
+  const damask=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160'%3E%3Cg fill='none' stroke='%23b83a5c' stroke-width='2.2' opacity='.6'%3E%3Cpath d='M60 18C38 45 38 70 60 92C82 70 82 45 60 18Z'/%3E%3Cpath d='M60 92C30 92 20 72 8 60C30 58 46 70 60 92Z'/%3E%3Cpath d='M60 92C90 92 100 72 112 60C90 58 74 70 60 92Z'/%3E%3Cpath d='M60 92V142M38 122Q60 108 82 122'/%3E%3C/g%3E%3C/svg%3E")`;
+  const st=(e,x,y,r,s,p)=>`<div class="pc sticker ${p?"pulse":""}" data-rot="${r}" style="left:${x}px;top:${y}px;width:${s+30}px;height:${s+30}px;font-size:${s}px">${e}</div>`;
+  const S=[];
+  /* 1 · cover */
+  S.push(`<section class="slide" style="background:radial-gradient(ellipse at center,rgba(255,90,120,.3),rgba(30,0,10,.6)),${damask},#6b0f2a;background-size:auto,120px 160px,auto">
+    <div class="pc" data-rot="0" style="left:0;top:70px;width:1280px;height:130px;text-align:center"><div class="script" style="font-size:104px;color:#fff;text-shadow:0 0 30px rgba(255,200,210,.7),0 4px 0 rgba(90,0,25,.5)">Merry Christmas</div></div>
+    <div class="pc" data-rot="-2" style="left:0;top:200px;width:1280px;height:130px;text-align:center"><div class="script" style="font-size:112px;color:#ffd9e0;text-shadow:0 4px 0 rgba(90,0,25,.5)">${to}</div></div>
+    <div class="pc" data-rot="0" style="left:390px;top:350px;width:500px;height:40px;text-align:center"><div style="font:20px var(--type);color:#ffe3ea;letter-spacing:3px">✦ A LITTLE GIFT FROM ${from.toUpperCase()} ✦</div></div>
+    ${pol(0,240,290,520,400,-5)}${st("🎄",150,380,-10,100,1)}${st("🎁",950,400,8,100,1)}${st("⭐",330,520,6,70,1)}${st("🧸",880,540,-8,80,1)}${st("🔔",1090,160,12,64,1)}${st("❄️",120,150,-10,64,1)}
+  </section>`);
+  /* 2 · letter */
+  S.push(`<section class="slide" style="background:repeating-linear-gradient(0deg,rgba(196,30,56,.5) 0 60px,transparent 60px 120px),repeating-linear-gradient(90deg,rgba(196,30,56,.5) 0 60px,transparent 60px 120px),#fff4e6">
+    <div class="pc" data-rot="-2" style="left:90px;top:80px;width:640px;height:520px"><div class="tape" style="left:270px;top:-14px;transform:rotate(-3deg)"></div>
+      <div style="width:100%;height:100%;padding:44px 40px;background:repeating-linear-gradient(#fdf1d8 0 33px,#ecd9b4 33px 34px);box-shadow:0 14px 30px rgba(0,0,0,.35);font:21px/34px var(--type);color:#3a2a22;white-space:pre-wrap;overflow:hidden"><div style="font:44px var(--script);color:#b02248;line-height:1.1;margin-bottom:6px">Dear ${to},</div><span id="typed"></span><span style="animation:blink 1s steps(1) infinite">▌</span></div></div>
+    ${pol(1,300,350,820,120,5)}${st("✈️",780,470,0,80,0)}${st("🎀",1130,70,10,74,1)}${st("💗",760,60,-8,70,1)}${st("🎄",1000,520,-10,80,1)}${st("🧦",1130,430,8,70,1)}${st("⭐",90,620,10,64,1)}
+  </section>`);
+  /* 3 · photo wall */
+  const L={3:[[80,150,340,400,-5],[470,130,340,400,3],[860,160,340,400,-3]],
+           4:[[50,170,270,330,-5],[360,130,270,330,3],[670,180,270,330,-3],[980,140,270,330,5]],
+           5:[[80,100,300,290,-5],[490,90,300,290,3],[900,110,300,290,-3],[280,410,300,290,4],[700,410,300,290,-4]],
+           6:[[80,95,300,280,-5],[490,85,300,280,3],[900,105,300,280,-3],[80,400,300,280,3],[490,410,300,280,-4],[900,400,300,280,5]]}[Math.max(3,n)];
+  S.push(`<section class="slide" style="background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M45 70C20 52 14 38 22 28c8-9 20-4 23 4 3-8 15-13 23-4 8 10 2 24-23 42Z' fill='%23ff6d8e' opacity='.55'/%3E%3C/svg%3E&quot;),linear-gradient(135deg,#e8174f,#b00c3a);background-size:90px 90px,auto">
+    <div class="pc" data-rot="-3" style="left:30px;top:8px;width:560px;height:90px"><div class="script" style="font-size:78px;color:#fff;text-shadow:0 3px 10px rgba(100,0,30,.5)">Our little moments</div></div>
+    ${L.slice(0,n).map((l,i)=>pol(i,l[2],l[3],l[0],l[1],l[4])).join("")}
+    ${st("💖",1150,20,10,66,1)}${st("🎅",620,620,-6,70,1)}${st("🔔",30,620,8,60,1)}${st("❄️",1180,620,-8,60,1)}
+  </section>`);
+  /* 4 · finale */
+  S.push(`<section class="slide" style="background:radial-gradient(ellipse at center,#e6f3fb 10%,#c3dcec 100%)">
+    <div class="pc" data-rot="-3" style="left:260px;top:20px;width:760px;height:120px;text-align:center"><div class="script" style="font-size:96px;color:#d6376b;text-shadow:0 3px 0 #fff">My gift to you ♥</div></div>
+    <div class="pc" data-rot="0" style="left:370px;top:130px;width:540px;height:540px"><svg viewBox="0 0 500 500" width="100%" height="100%" style="animation:spin 90s linear infinite"><circle cx="250" cy="250" r="236" fill="none" stroke="#fff" stroke-width="26" stroke-dasharray="0 26" stroke-linecap="round"/><circle cx="250" cy="250" r="214" fill="none" stroke="#f3c2cf" stroke-width="10" stroke-dasharray="2 14"/><circle cx="250" cy="250" r="200" fill="#f8e3ea" opacity=".9"/><circle cx="250" cy="250" r="190" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 7"/></svg></div>
+    <div class="pc" data-rot="-1" style="left:430px;top:290px;width:420px;height:230px"><div style="width:100%;height:100%;background:radial-gradient(circle at 0 50%,#f8e3ea 15px,transparent 16px),radial-gradient(circle at 100% 50%,#f8e3ea 15px,transparent 16px),#e23b5e;padding:12px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))"><div style="width:100%;height:100%;background:#fff3e6;border:3px double #e23b5e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:0 18px"><div style="font:12px var(--type);letter-spacing:5px;color:#b02248">✦ ADMIT ONE ✦</div><div style="font:900 30px/1.1 var(--serif);color:#b02248">A GIFT FOR ${to.toUpperCase()}</div><div style="font:17px var(--type);color:#7a3a46">with all my love, ${from}</div></div></div></div>
+    <div class="pc" data-rot="2" style="left:340px;top:560px;width:600px;height:110px;text-align:center"><div class="script" style="font-size:92px;color:#d6376b;text-shadow:0 3px 0 #fff">Merry Christmas!</div></div>
+    ${st("🎁",140,230,-10,90,1)}${st("🎄",1050,240,8,90,1)}${st("❄️",1010,500,-6,76,1)}${st("⭐",200,480,6,76,1)}${st("🧸",90,80,-8,70,1)}${st("🔔",1120,70,10,70,1)}
+  </section>`);
+  stage.innerHTML=S.join("");slides=$$("#stage .slide");
+  $$("#stage .pc").forEach(p=>{const r=parseFloat(p.dataset.rot||0);p.style.transform=`rotate(${r}deg)`;const b=document.createElement("div");b.className="b";b.style.setProperty("--d",(3+Math.random()*3).toFixed(2)+"s");b.style.animationDelay=(-Math.random()*3).toFixed(2)+"s";while(p.firstChild)b.appendChild(p.firstChild);p.appendChild(b)});
+  $("#dots").innerHTML=slides.map(()=>"<i></i>").join("");
+}
+function assemble(slide){ // everything flies in from random places, scales, and settles
+  $$(".pc",slide).forEach((p,i)=>{p.getAnimations().forEach(a=>a.cancel());
+    const r=parseFloat(p.dataset.rot||0),a=Math.random()*6.28,d=500+Math.random()*600,s0=[.05,.15,2.6,3.4][Math.floor(Math.random()*4)];
+    p.animate([{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d*.65}px) rotate(${r+Math.random()*540-270}deg) scale(${s0})`,opacity:0},{transform:`translate(0,0) rotate(${r}deg) scale(1)`,opacity:1}],{duration:1300+Math.random()*600,delay:150+i*80,easing:"cubic-bezier(.2,1.3,.35,1)",fill:"backwards"})});
+}
+function fit(){
+  const open=sheet.classList.contains("open"),bottom=open?sheet.offsetHeight+74:64,availH=innerHeight-bottom,s=Math.min(innerWidth/1280,availH/720);
+  stage.style.transform=`scale(${s})`;stage.style.left=((innerWidth-1280*s)/2)+"px";stage.style.top=Math.max(0,(availH-720*s)/2)+"px";
+}
+addEventListener("resize",fit);
+function show(i){
+  i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;cur=i;
+  slides.forEach((s,k)=>s.classList.toggle("on",k===i));$$("#dots i").forEach((d,k)=>d.classList.toggle("on",k===i));
+  $("#back").disabled=i===0;$("#next").disabled=i===slides.length-1;
+  assemble(slides[i]);clearTimeout(typeT);
+  if(i===1){const el=$("#typed"),txt=draftView.message;el.textContent="";let k=0;typeT=setTimeout(function t(){el.textContent=txt.slice(0,++k);if(k<txt.length)typeT=setTimeout(t,24)},2000)}
+  const last=i===slides.length-1;
+  if(last){setTimeout(()=>burst(40),900)}
+  if(mode==="preview"){ // payment shows only once the website has reached its end
+    if(last){setTimeout(()=>{if(cur===slides.length-1){sheet.classList.add("open");fit()}},2600)}else{sheet.classList.remove("open");fit()}
+  }
+}
+let draftView=null;
+function openViewer(d,m){
+  draftView=d;mode=m;buildSite(d);$("#formView").classList.add("hide");$("#doneView").classList.add("hide");$("#viewer").classList.remove("hide");
+  $("#edit").classList.toggle("hide",m!=="preview");sheet.classList.remove("open");cur=-1;if(m==="preview")renderPrice();fit();show(0);
+}
+$("#next").onclick=()=>show(cur+1);$("#back").onclick=()=>show(cur-1);
+$("#edit").onclick=()=>{$("#viewer").classList.add("hide");$("#formView").classList.remove("hide");sheet.classList.remove("open");clearTimeout(typeT)};
+addEventListener("keydown",e=>{if($("#viewer").classList.contains("hide")||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+
+/* ============================ coupons & price (inside the pay panel) ============================ */
+$("#offerCode").textContent=CONFIG.publicOfferCode;
+function renderPrice(){
+  const disc=Math.round(BASE*percent/100),total=BASE-disc;
+  $("#sPrice").textContent=money(BASE);$("#sDiscRow").style.display=percent?"flex":"none";
+  $("#sDiscLbl").textContent=`Discount (${appliedCode} · ${percent}% off)`;$("#sDisc").textContent="−"+money(disc);$("#sTotal").textContent=money(total);
+  $("#payBtn").textContent=total>0?`Pay ${money(total)} & get my link 🎄`:"Get it free & get my link 🎄";
+  [$("#sTotal"),$("#payBtn")].forEach(e=>e.animate([{transform:"scale(.92)"},{transform:"scale(1.08)"},{transform:"scale(1)"}],{duration:420}));
+  return total;
+}
+async function lookup(code){
+  if(sb){try{const {data,error}=await sb.rpc("validate_coupon",{p_code:code});if(!error&&typeof data==="number")return data}catch(e){}}
+  return CONFIG.useLocalCoupons&&Object.prototype.hasOwnProperty.call(CONFIG.coupons,code)?CONFIG.coupons[code]:null;
+}
+async function applyCode(){
+  const code=$("#code").value.trim().toUpperCase(),m=$("#cMsg");
+  if(!code){m.className="msg bad";m.textContent="Enter a code first.";return}
+  const p=await lookup(code);
+  if(p==null){percent=0;appliedCode="";m.className="msg bad";m.textContent="Sorry, that code isn't valid.";renderPrice();fit();return}
+  percent=p;appliedCode=code;m.className="msg ok";m.textContent=`🎉 Code applied: ${p}% off${p===100?" — it's free!":""}`;renderPrice();fit();burst(24);
+}
+$("#applyBtn").onclick=applyCode;$("#code").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyCode()}});
+$("#offerCode").onclick=()=>{$("#code").value=CONFIG.publicOfferCode;applyCode()};
+$("#code").addEventListener("input",()=>{if(percent){percent=0;appliedCode="";$("#cMsg").textContent="";renderPrice();fit()}});
+
+/* ============================ payment → save → link + QR ============================ */
+function loadRzp(){return new Promise((res,rej)=>{if(window.Razorpay)return res();const s=document.createElement("script");s.src="https://checkout.razorpay.com/v1/checkout.js";s.onload=res;s.onerror=()=>rej(new Error("Razorpay couldn't load."));document.head.appendChild(s)})}
+async function saveOrder(row){
+  if(sb){const {error}=await sb.from(CONFIG.supabase.ordersTable).insert(row);if(error)throw new Error("Couldn't save your gift: "+error.message);return}
+  // DEMO MODE (Supabase not configured): saved in this browser only, so the link works on this device.
+  try{const all=JSON.parse(localStorage.getItem("xmas_gifts")||"{}");all[row.id]={recipient_name:row.recipient_name,sender_name:row.sender_name,message:row.message,photos:row.photos};localStorage.setItem("xmas_gifts",JSON.stringify(all))}catch(e){throw new Error("Couldn't save locally. Add your Supabase keys in CONFIG.supabase.")}
+  toast("Demo mode: add Supabase keys so the link works on every device.");
+}
+$("#payBtn").addEventListener("click",async()=>{
+  const total=renderPrice(),btn=$("#payBtn"),d=draft;if(!d)return;
+  const order={id:crypto.randomUUID(),recipient_name:d.to,sender_name:d.from,sender_email:d.email,message:d.message,photos:d.photos,coupon:appliedCode||null,amount_paise:total,razorpay_payment_id:null,status:total>0?"paid":"free"};
+  btn.disabled=true;
+  try{
+    if(total>0){
+      if(!rzReady()){toast("Add your Razorpay Key ID in CONFIG.razorpay first.");btn.disabled=false;return}
+      await loadRzp();const rz=CONFIG.razorpay;let order_id;
+      if(rz.orderEndpoint){const r=await fetch(rz.orderEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:total,currency:rz.currency,coupon:appliedCode})});order_id=(await r.json()).id}
+      await new Promise((resolve,reject)=>{
+        const p=new Razorpay({key:rz.keyId,amount:total,currency:rz.currency,name:rz.businessName,description:rz.description,order_id,prefill:{name:d.from,email:d.email},theme:{color:rz.themeColor},
+          handler:r=>{order.razorpay_payment_id=r.razorpay_payment_id;resolve()},modal:{ondismiss:()=>reject(new Error("cancelled"))}});
+        p.on("payment.failed",()=>reject(new Error("Payment failed. Please try again.")));p.open()});
+    }
+    await saveOrder(order);finish(order);
+  }catch(err){if(err&&err.message&&err.message!=="cancelled")toast(err.message)}
+  btn.disabled=false;
+});
+let giftLink="";
+function finish(o){
+  const base=CONFIG.giftSiteUrl||(location.origin+location.pathname);giftLink=`${base}?id=${o.id}`;
+  $("#viewer").classList.add("hide");sheet.classList.remove("open");$("#doneView").classList.remove("hide");window.scrollTo(0,0);
+  $("#doneTxt").textContent=`Your gift for ${o.recipient_name} is live${o.status==="free"?"":" — payment received"}. Share the link or let them scan the QR code:`;
+  $("#doneLink").textContent=giftLink;
+  const q=$("#qr");q.innerHTML="";
+  if(window.QRCode)new QRCode(q,{text:giftLink,width:220,height:220,colorDark:"#6b0f2a",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});else q.textContent="(QR library couldn't load)";
+  burst(80);
+}
+$("#copyBtn").onclick=()=>navigator.clipboard.writeText(giftLink).then(()=>toast("Link copied 🎁")).catch(()=>toast("Select the link and copy it."));
+$("#dlBtn").onclick=()=>{const c=$("#qr canvas");if(!c){toast("QR not ready.");return}const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="christmas-gift-qr.png";a.click()};
+$("#openBtn").onclick=()=>{location.href=giftLink};
+$("#againBtn").onclick=()=>{location.href=location.pathname};
+
+/* ============================ viewing a gift by its unique link ============================ */
+(async function(){
+  const id=new URLSearchParams(location.search).get("id");if(!id)return;
+  let g=null;
+  try{
+    if(sb){const {data}=await sb.rpc("get_gift",{p_id:id});g=Array.isArray(data)?data[0]:data}
+    else g=(JSON.parse(localStorage.getItem("xmas_gifts")||"{}"))[id];
+  }catch(e){}
+  if(!g||!Array.isArray(g.photos)){toast("This gift link wasn't found.");return}
+  openViewer({to:g.recipient_name,from:g.sender_name,message:g.message,photos:g.photos},"view");
+})();
+
+/* ============================ decor ============================ */
+const Lb=$("#lights");for(let i=0;i<30;i++){const b=document.createElement("i");b.style.color=["#ff3b4f","#ffd84a","#3ddc84","#4aa8ff","#ff8ad4"][i%5];b.style.animationDelay=(i%5)*.3+"s";Lb.appendChild(b)}
+$$(".fld,h1,.sub,.main-btn,.note").forEach((el,i)=>{const a=Math.random()*6.28,d=300+Math.random()*400;el.animate([{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*40-20}deg) scale(${Math.random()<.5?.3:1.8})`,opacity:0},{transform:"none",opacity:1}],{duration:1100+Math.random()*400,delay:i*90,easing:"cubic-bezier(.2,1.25,.35,1)",fill:"backwards"})});
+(function(){const c=$("#snow"),x=c.getContext("2d");let W,H;const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener("resize",rs);
+  const f=[...Array(90)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.4+Math.random()*1.1,w:Math.random()*6}));
+  (function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";f.forEach(s=>{s.y+=s.v;s.w+=.02;s.x+=Math.sin(s.w)*.6;if(s.y>H+5){s.y=-5;s.x=Math.random()*W}x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill()});requestAnimationFrame(loop)})()})();
+</script>
+</body>
+</html>
