@@ -19,7 +19,6 @@ body{font-family:var(--serif);color:#3a1620;background:radial-gradient(ellipse a
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hide{display:none!important}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:30}
 #lights{position:fixed;top:0;left:0;right:0;height:40px;z-index:35;pointer-events:none;display:flex;justify-content:space-around;overflow:hidden}
 #lights i{width:11px;height:16px;border-radius:50%;margin-top:14px;animation:twinkle 1.6s ease-in-out infinite;box-shadow:0 0 12px currentColor;background:currentColor}
 
@@ -50,7 +49,6 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
 .count{font:12px var(--type);color:#a46a76}
 .note{font:12px var(--type);color:#a46a76;text-align:center;margin-top:12px}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:520px){.slots{grid-template-columns:repeat(2,1fr)}}
 .slot{position:relative;aspect-ratio:1;border:2px dashed #e08ea1;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:#b04a62;font:13px var(--type);text-align:center;overflow:hidden;transition:transform .25s cubic-bezier(.2,1.5,.4,1)}
 .slot:hover{transform:scale(1.05) rotate(-1deg)}
 .slot i{font:normal 30px/1 var(--serif)}
@@ -75,6 +73,12 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
 .pol small{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:28px var(--script);color:#b02248}
 .sticker{font-size:64px;line-height:1;text-align:center;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
 .script{font-family:var(--script)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.balloon svg{animation:bob var(--bd,3s) ease-in-out infinite;filter:drop-shadow(0 8px 6px rgba(0,0,0,.2))}
+.mus{display:flex;align-items:center;gap:12px;background:#fff8f0;border:3px solid #e23b5e;border-radius:60px;padding:12px 16px;box-shadow:0 12px 24px rgba(0,0,0,.3);height:100%}
+.mus .vinyl{font-size:50px;line-height:1}.mus.playing .vinyl{animation:spin 3s linear infinite}
+.mus button{width:52px;height:52px;border-radius:50%;border:0;background:#c3103f;color:#fff;font-size:20px;cursor:pointer;flex:none}
+.mt{font:700 18px var(--serif);color:#8a1736;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ma{font:12px var(--type);color:#a46a76}
 .tape{position:absolute;width:100px;height:28px;background:rgba(255,230,140,.7);box-shadow:0 2px 4px rgba(0,0,0,.2);z-index:3}
 #nav{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:45}
 #nav button{border:0;border-radius:30px;padding:10px 22px;font:600 15px var(--serif);cursor:pointer;background:#fff4e6;color:#8a1736;transition:transform .25s cubic-bezier(.2,1.5,.4,1)}
@@ -106,14 +110,14 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
 <body>
 <!-- =====================================================================
  FLOW
-   1. Form  (name, message, 3–6 photos auto-shrunk to < 5 KB each) — no payment here
+   1. Form  (name, message, 3 photos auto-shrunk to < 5 KB each) — no payment here
    2. Preview of the gift website (animated slides)
    3. Payment panel slides up only on the LAST slide of the website
    4. After payment: unique link + QR code
    Opening  <this-file>?id=<order-id>  shows the finished gift (no payment).
    Keys live in CONFIG near the bottom of this file.
  ===================================================================== -->
-<canvas id="snow"></canvas><div id="lights"></div>
+<div id="lights"></div>
 
 <main id="formView">
   <span class="deco" style="left:2%;top:80px">🎄</span><span class="deco" style="right:3%;top:90px;animation-delay:-1s">🎁</span>
@@ -124,7 +128,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
       <div class="fld"><label for="to">Who is it for? <small>(their name)</small></label><input id="to" maxlength="40" placeholder="e.g. Aanya" autocomplete="off"><div class="err" id="eTo"></div></div>
       <div class="fld"><label for="from">Your name</label><input id="from" maxlength="40" placeholder="e.g. Rohan" autocomplete="name"><div class="err" id="eFrom"></div></div>
     </div>
-    <div class="fld"><label for="email">Your email <small>(your gift link is sent here)</small></label><input id="email" type="email" placeholder="you@example.com" autocomplete="email"><div class="err" id="eEmail"></div></div>
+    
 
     <div class="fld">
       <label for="text">A sweet message <small>(write your own, or let AI help)</small></label>
@@ -135,7 +139,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
     </div>
 
     <div class="fld">
-      <div class="lbl">Your photos <small>(add at least 3, up to 6 — each is shrunk to under 5 KB automatically)</small></div>
+      <div class="lbl">Your photos <small>(add 3 photos — each is shrunk to under 5 KB automatically)</small></div>
       <div class="slots" id="slots"></div>
       <div class="err" id="ePhotos"></div>
     </div>
@@ -150,7 +154,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
   <div id="nav"><button id="back">‹ Back</button><div id="dots"></div><button id="next">Next ›</button><button id="edit" class="hide">✎ Edit</button></div>
   <div id="sheet">
     <h3>Love it? Send it 🎁</h3>
-    <div class="offer">Festive offer: use code <b id="offerCode" title="Tap to apply"></b> for 50% off</div>
+    <div class="offer">Festive offer: use code <b id="offerCode" title="Tap to apply"></b> for <span id="offerPct">30</span>% off</div>
     <div class="coupon"><input id="code" maxlength="20" placeholder="DISCOUNT CODE" autocomplete="off"><button class="btn ghost" id="applyBtn" type="button">Apply</button></div>
     <div class="msg" id="cMsg"></div>
     <div class="sum">
@@ -185,7 +189,6 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
      created_at timestamptz default now(),
      recipient_name text not null,
      sender_name text not null,
-     sender_email text not null,
      message text not null,
      photos jsonb not null,                 -- array of tiny data:image/jpeg URIs
      coupon text,
@@ -195,7 +198,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
    );
    alter table gift_orders enable row level security;
    create policy "visitors can place orders" on gift_orders for insert to anon
-     with check (jsonb_array_length(photos) between 3 and 6);
+     with check (jsonb_array_length(photos) = 3);
    -- (no SELECT policy on purpose: emails stay private)
 
    -- the unique link reads ONLY the gift content, by its unguessable id:
@@ -207,20 +210,27 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
    -- coupons kept on the server (so a 100% code can't be read from page source)
    create table coupons (code text primary key, percent int not null check (percent between 0 and 100),
                          active boolean default true, max_uses int, used int default 0);
-   insert into coupons(code,percent) values ('XMAS10',10),('XMAS25',25),('XMAS50',50),('XMAS75',75),('XMAS100',100);
+   insert into coupons(code,percent) values ('XMAS10',10),('XMAS25',25),('XMAS30',30),('XMAS50',50),('XMAS75',75),('XMAS100',100);
    alter table coupons enable row level security;
    create function validate_coupon(p_code text) returns int language sql security definer as $$
      select percent from coupons where code = upper(trim(p_code)) and active and (max_uses is null or used < max_uses) $$;
    grant execute on function validate_coupon(text) to anon;
+   ---------------------------------------------------------------------
+   ALREADY RAN THE EARLIER SQL? Run this migration instead:
+     alter table gift_orders drop column if exists sender_email;
+     drop policy if exists "visitors can place orders" on gift_orders;
+     create policy "visitors can place orders" on gift_orders for insert to anon
+       with check (jsonb_array_length(photos) = 3);
+     insert into coupons(code,percent) values ('XMAS30',30) on conflict do nothing;
    ===================================================================== */
 const CONFIG = {
   PRICE_RUPEES: 199,
-  MIN_PHOTOS: 3, MAX_PHOTOS: 6, MAX_PHOTO_BYTES: 4900,     // every photo is squeezed under 5 KB
+  MIN_PHOTOS: 3, MAX_PHOTOS: 3, MAX_PHOTO_BYTES: 4900,     // every photo is squeezed under 5 KB
 
   /* ---------- SUPABASE (paste yours) ---------- */
   supabase: {
-    url:     "https://YOUR-PROJECT-REF.supabase.co",       // <— YOUR PROJECT URL
-    anonKey: "YOUR_SUPABASE_ANON_PUBLIC_KEY",              // <— YOUR ANON (public) KEY
+    url:     "https://yuojyomsrivfwpyzewhj.supabase.co",   // your project URL
+    anonKey: "sb_publishable_S8CGulSzKL9zN8x0egLslg_t2JHxCGp", // publishable (public) key — safe in the browser
     ordersTable: "gift_orders"
   },
 
@@ -241,14 +251,38 @@ const CONFIG = {
      Never put an AI key in this file. Empty = built-in message writer. */
   aiEndpoint: "",
 
+  /* ---------- MUSIC (plays on the last slide) ----------
+     HARD-CODE YOUR MP3 HERE: put the file next to index.html (e.g. music.mp3)
+     or use a full URL. Leave src "" to hide the player. */
+  music: { src: "music.mp3", title: "Our Christmas Song", autoplay: true },
+
+  /* ---------- GIF SLIDES ---------- */
+  gifs: [
+    { src: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWxqdmtraTIwMWx2dG1hbjJkOHpwejIxYXNhMncxdG95MjhteG00NCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ce8i6RZWagXTYFY3jx/giphy.gif", caption: "a little something to make you smile" },
+    { src: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWxqdmtraTIwMWx2dG1hbjJkOHpwejIxYXNhMncxdG95MjhteG00NCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/KyXefl39CoZWWj21w1/giphy.gif", caption: "and one more, because you deserve it" }
+  ],
+
+  /* ---------- WISHES (one per balloon, 8 balloons; {to} = their name) ---------- */
+  wishes: [
+    "May your year be wrapped in joy, {to}!",
+    "Wishing you endless cozy nights.",
+    "May every dream you have come true.",
+    "Here's to laughter that never ends.",
+    "May your heart always feel at home.",
+    "Sending you a sleigh full of love.",
+    "May the new year be kinder and brighter.",
+    "You deserve all the magic, {to}."
+  ],
+
   /* ---------- DISCOUNT CODES ----------
-     XMAS10 → 10%   XMAS25 → 25%   XMAS50 → 50% (shown on the page)
-     XMAS75 → 75%   XMAS100 → 100% (free — keep private)
+     XMAS30 → 30% (the only code shown publicly on the page)
+     XMAS10 → 10%   XMAS25 → 25%   XMAS50 → 50%   XMAS75 → 75%
+     XMAS100 → 100% (free — keep private)
      Local list = quick start (visible in page source). For real use set
      useLocalCoupons:false so only the Supabase validate_coupon() decides. */
   useLocalCoupons: true,
-  publicOfferCode: "XMAS50",
-  coupons: { XMAS10:10, XMAS25:25, XMAS50:50, XMAS75:75, XMAS100:100 }
+  publicOfferCode: "XMAS30",
+  coupons: { XMAS10:10, XMAS25:25, XMAS30:30, XMAS50:50, XMAS75:75, XMAS100:100 }
 };
 
 /* ============================ helpers ============================ */
@@ -322,21 +356,20 @@ function validate(){
   let ok=true;const set=(id,el,msg)=>{$("#"+id).textContent=msg;el.classList.toggle("invalid",!!msg);if(msg)ok=false};
   set("eTo",$("#to"),$("#to").value.trim()?"":"Please enter their name.");
   set("eFrom",$("#from"),$("#from").value.trim()?"":"Please enter your name.");
-  set("eEmail",$("#email"),/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value.trim())?"":"Please enter a valid email.");
   set("eText",$("#text"),$("#text").value.trim().length>=10?"":"Write a short message (or tap “Write it for me”).");
   const n=photos.filter(Boolean).length;$("#ePhotos").textContent=n>=CONFIG.MIN_PHOTOS?"":`Please add at least ${CONFIG.MIN_PHOTOS} photos (you have ${n}).`;if(n<CONFIG.MIN_PHOTOS)ok=false;
   return ok;
 }
 $("#form").addEventListener("submit",e=>{
   e.preventDefault();if(!validate()){toast("Please fix the highlighted fields.");return}
-  draft={to:$("#to").value.trim(),from:$("#from").value.trim(),email:$("#email").value.trim(),message:$("#text").value.trim(),photos:photos.filter(Boolean).map(p=>p.url)};
+  draft={to:$("#to").value.trim(),from:$("#from").value.trim(),message:$("#text").value.trim(),photos:photos.filter(Boolean).map(p=>p.url)};
   openViewer(draft,"preview");
 });
 
 /* ============================ website viewer ============================ */
 const stage=$("#stage"),sheet=$("#sheet");let cur=-1,slides=[],typeT;
 function buildSite(d){
-  const to=esc(d.to),from=esc(d.from),P=d.photos.filter(x=>JPEG.test(x)).slice(0,6),n=P.length;
+  const to=esc(d.to),from=esc(d.from),P=d.photos.filter(x=>JPEG.test(x)).slice(0,3),n=P.length;
   const cap=["us ♥","that day","forever","my favourite","always","❄ ❄"];
   const pol=(i,w,h,x,y,r)=>`<div class="pc" data-rot="${r}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="pol"><img src="${P[i]}" alt=""><small>${cap[i%6]}</small></div></div>`;
   const damask=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160'%3E%3Cg fill='none' stroke='%23b83a5c' stroke-width='2.2' opacity='.6'%3E%3Cpath d='M60 18C38 45 38 70 60 92C82 70 82 45 60 18Z'/%3E%3Cpath d='M60 92C30 92 20 72 8 60C30 58 46 70 60 92Z'/%3E%3Cpath d='M60 92C90 92 100 72 112 60C90 58 74 70 60 92Z'/%3E%3Cpath d='M60 92V142M38 122Q60 108 82 122'/%3E%3C/g%3E%3C/svg%3E")`;
@@ -355,7 +388,13 @@ function buildSite(d){
       <div style="width:100%;height:100%;padding:44px 40px;background:repeating-linear-gradient(#fdf1d8 0 33px,#ecd9b4 33px 34px);box-shadow:0 14px 30px rgba(0,0,0,.35);font:21px/34px var(--type);color:#3a2a22;white-space:pre-wrap;overflow:hidden"><div style="font:44px var(--script);color:#b02248;line-height:1.1;margin-bottom:6px">Dear ${to},</div><span id="typed"></span><span style="animation:blink 1s steps(1) infinite">▌</span></div></div>
     ${pol(1,300,350,820,120,5)}${st("✈️",780,470,0,80,0)}${st("🎀",1130,70,10,74,1)}${st("💗",760,60,-8,70,1)}${st("🎄",1000,520,-10,80,1)}${st("🧦",1130,430,8,70,1)}${st("⭐",90,620,10,64,1)}
   </section>`);
-  /* 3 · photo wall */
+  const gifSlide=(g,bg,title,rot,extra)=>`<section class="slide" style="background:${bg}">
+    <div class="pc" data-rot="-2" style="left:140px;top:14px;width:1000px;height:110px;text-align:center"><div class="script" style="font-size:80px;color:#fff;text-shadow:0 3px 12px rgba(90,0,25,.55)">${title}</div></div>
+    <div class="pc" data-rot="${rot}" style="left:380px;top:130px;width:520px;height:520px"><div class="tape" style="left:210px;top:-14px;transform:rotate(-3deg)"></div><div class="pol" style="padding:14px 14px 64px"><img src="${esc(g.src)}" alt="" style="object-fit:contain;background:#111"><small style="font-size:32px">${esc(g.caption)}</small></div></div>${extra}</section>`;
+  /* 3 · GIF #1 */
+  S.push(gifSlide(CONFIG.gifs[0],"url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M45 70C20 52 14 38 22 28c8-9 20-4 23 4 3-8 15-13 23-4 8 10 2 24-23 42Z' fill='%23ff6d8e' opacity='.45'/%3E%3C/svg%3E&quot;),linear-gradient(135deg,#e8174f,#b00c3a)","A little something for you",-3,
+    st("💝",130,200,-10,100,1)+st("🎀",1020,180,10,90,1)+st("🎄",160,470,8,90,1)+st("⭐",1050,460,-8,80,1)+st("🧸",90,60,-6,70,1)+st("🔔",1130,40,10,70,1)));
+  /* 4 · photo wall */
   const L={3:[[80,150,340,400,-5],[470,130,340,400,3],[860,160,340,400,-3]],
            4:[[50,170,270,330,-5],[360,130,270,330,3],[670,180,270,330,-3],[980,140,270,330,5]],
            5:[[80,100,300,290,-5],[490,90,300,290,3],[900,110,300,290,-3],[280,410,300,290,4],[700,410,300,290,-4]],
@@ -365,17 +404,31 @@ function buildSite(d){
     ${L.slice(0,n).map((l,i)=>pol(i,l[2],l[3],l[0],l[1],l[4])).join("")}
     ${st("💖",1150,20,10,66,1)}${st("🎅",620,620,-6,70,1)}${st("🔔",30,620,8,60,1)}${st("❄️",1180,620,-8,60,1)}
   </section>`);
-  /* 4 · finale */
+  /* 6 · balloons + wishes */
+  const BC=["#ff4d6d","#ffb703","#4cc9f0","#7bd389","#c77dff","#ff8fab","#f77f00","#48bfe3"],
+        bp=[[60,190,-8],[200,310,6],[350,180,-5],[500,330,8],[650,190,-6],[800,320,5],[950,180,-8],[1090,310,7]];
+  const balloons=bp.map((q,i)=>`<div class="pc balloon" data-i="${i}" data-c="${BC[i]}" data-rot="${q[2]}" style="left:${q[0]}px;top:${q[1]}px;width:120px;height:190px;cursor:pointer"><svg viewBox="0 0 120 190" width="100%" height="100%" style="--bd:${(2.6+i*.37).toFixed(2)}s"><path d="M60 4C20 4 6 40 10 70C14 104 44 126 60 130C76 126 106 104 110 70C114 40 100 4 60 4Z" fill="${BC[i]}"/><path d="M34 26C24 38 22 54 26 66" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/><path d="M52 130L60 142L68 130Z" fill="${BC[i]}"/><path d="M60 142C50 156 70 168 60 186" stroke="#fff" stroke-width="2.5" fill="none"/></svg></div>`).join("");
+  S.push(`<section class="slide" data-kind="balloons" style="background:linear-gradient(180deg,#ffd9e6,#cfe8ff)">
+    <div class="pc" data-rot="-2" style="left:140px;top:14px;width:1000px;height:110px;text-align:center"><div class="script" style="font-size:84px;color:#d6376b;text-shadow:0 3px 0 #fff">Pop a balloon, make a wish ✨</div></div>
+    ${balloons}
+    <div class="pc" data-rot="0" style="left:240px;top:540px;width:800px;height:120px"><div id="wishBox" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 30px;background:#fff;border:4px double #e23b5e;border-radius:22px;font:600 26px/1.3 var(--serif);color:#b02248;box-shadow:0 12px 26px rgba(0,0,0,.25)">Tap a balloon…</div></div>
+    ${st("🎈",20,500,-10,70,1)}${st("🎁",1170,520,8,70,1)}
+  </section>`);
+  /* 7 · GIF #2 */
+  S.push(gifSlide(CONFIG.gifs[1],"radial-gradient(circle at 50% 40%,#16784d,#07351f)","Because you deserve it",3,
+    st("🎄",110,230,-8,110,1)+st("⭐",1060,200,10,90,1)+st("🎁",170,500,8,90,1)+st("❄️",1050,480,-8,80,1)+st("🔔",70,70,-10,70,1)+st("🎅",1120,50,8,70,1)));
+  /* 8 · finale + music */
   S.push(`<section class="slide" style="background:radial-gradient(ellipse at center,#e6f3fb 10%,#c3dcec 100%)">
     <div class="pc" data-rot="-3" style="left:260px;top:20px;width:760px;height:120px;text-align:center"><div class="script" style="font-size:96px;color:#d6376b;text-shadow:0 3px 0 #fff">My gift to you ♥</div></div>
     <div class="pc" data-rot="0" style="left:370px;top:130px;width:540px;height:540px"><svg viewBox="0 0 500 500" width="100%" height="100%" style="animation:spin 90s linear infinite"><circle cx="250" cy="250" r="236" fill="none" stroke="#fff" stroke-width="26" stroke-dasharray="0 26" stroke-linecap="round"/><circle cx="250" cy="250" r="214" fill="none" stroke="#f3c2cf" stroke-width="10" stroke-dasharray="2 14"/><circle cx="250" cy="250" r="200" fill="#f8e3ea" opacity=".9"/><circle cx="250" cy="250" r="190" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 7"/></svg></div>
     <div class="pc" data-rot="-1" style="left:430px;top:290px;width:420px;height:230px"><div style="width:100%;height:100%;background:radial-gradient(circle at 0 50%,#f8e3ea 15px,transparent 16px),radial-gradient(circle at 100% 50%,#f8e3ea 15px,transparent 16px),#e23b5e;padding:12px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))"><div style="width:100%;height:100%;background:#fff3e6;border:3px double #e23b5e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:0 18px"><div style="font:12px var(--type);letter-spacing:5px;color:#b02248">✦ ADMIT ONE ✦</div><div style="font:900 30px/1.1 var(--serif);color:#b02248">A GIFT FOR ${to.toUpperCase()}</div><div style="font:17px var(--type);color:#7a3a46">with all my love, ${from}</div></div></div></div>
-    <div class="pc" data-rot="2" style="left:340px;top:560px;width:600px;height:110px;text-align:center"><div class="script" style="font-size:92px;color:#d6376b;text-shadow:0 3px 0 #fff">Merry Christmas!</div></div>
-    ${st("🎁",140,230,-10,90,1)}${st("🎄",1050,240,8,90,1)}${st("❄️",1010,500,-6,76,1)}${st("⭐",200,480,6,76,1)}${st("🧸",90,80,-8,70,1)}${st("🔔",1120,70,10,70,1)}
+    <div class="pc" data-rot="2" style="left:290px;top:560px;width:620px;height:110px;text-align:center"><div class="script" style="font-size:92px;color:#d6376b;text-shadow:0 3px 0 #fff">Merry Christmas!</div></div>
+    ${st("🎁",140,230,-10,90,1)}${st("🎄",1050,240,8,90,1)}${st("❄️",1150,420,-6,70,1)}
+    ${CONFIG.music.src?`<div class="pc" data-rot="3" style="left:930px;top:560px;width:320px;height:108px"><div class="mus" id="mus"><div class="vinyl">💿</div><div style="flex:1;min-width:0"><div class="mt">${esc(CONFIG.music.title)}</div><div class="ma" id="musState">tap ▶ to play</div></div><button id="musBtn" type="button" aria-label="Play or pause music">▶</button></div></div>`:""}${st("⭐",200,480,6,76,1)}${st("🧸",90,80,-8,70,1)}${st("🔔",1120,70,10,70,1)}
   </section>`);
   stage.innerHTML=S.join("");slides=$$("#stage .slide");
   $$("#stage .pc").forEach(p=>{const r=parseFloat(p.dataset.rot||0);p.style.transform=`rotate(${r}deg)`;const b=document.createElement("div");b.className="b";b.style.setProperty("--d",(3+Math.random()*3).toFixed(2)+"s");b.style.animationDelay=(-Math.random()*3).toFixed(2)+"s";while(p.firstChild)b.appendChild(p.firstChild);p.appendChild(b)});
-  $("#dots").innerHTML=slides.map(()=>"<i></i>").join("");
+  $("#dots").innerHTML=slides.map(()=>"<i></i>").join("");const mb=$("#musBtn");if(mb)mb.onclick=toggleMusic;
 }
 function assemble(slide){ // everything flies in from random places, scales, and settles
   $$(".pc",slide).forEach((p,i)=>{p.getAnimations().forEach(a=>a.cancel());
@@ -394,7 +447,7 @@ function show(i){
   assemble(slides[i]);clearTimeout(typeT);
   if(i===1){const el=$("#typed"),txt=draftView.message;el.textContent="";let k=0;typeT=setTimeout(function t(){el.textContent=txt.slice(0,++k);if(k<txt.length)typeT=setTimeout(t,24)},2000)}
   const last=i===slides.length-1;
-  if(last){setTimeout(()=>burst(40),900)}
+  onEnterExtras(i,last);
   if(mode==="preview"){ // payment shows only once the website has reached its end
     if(last){setTimeout(()=>{if(cur===slides.length-1){sheet.classList.add("open");fit()}},2600)}else{sheet.classList.remove("open");fit()}
   }
@@ -405,11 +458,44 @@ function openViewer(d,m){
   $("#edit").classList.toggle("hide",m!=="preview");sheet.classList.remove("open");cur=-1;if(m==="preview")renderPrice();fit();show(0);
 }
 $("#next").onclick=()=>show(cur+1);$("#back").onclick=()=>show(cur-1);
-$("#edit").onclick=()=>{$("#viewer").classList.add("hide");$("#formView").classList.remove("hide");sheet.classList.remove("open");clearTimeout(typeT)};
+$("#edit").onclick=()=>{pauseMusic();$("#viewer").classList.add("hide");$("#formView").classList.remove("hide");sheet.classList.remove("open");clearTimeout(typeT)};
 addEventListener("keydown",e=>{if($("#viewer").classList.contains("hide")||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
 
+/* ============================ balloons, pop sound, music ============================ */
+let AC;function popSound(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const n=Math.floor(AC.sampleRate*.09),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=AC.createBufferSource();s.buffer=b;const g=AC.createGain();g.gain.value=.5;s.connect(g);g.connect(AC.destination);s.start()}catch(e){}}
+let balT=null,poppedN=0;
+function wishText(i){return CONFIG.wishes[i%CONFIG.wishes.length].replace(/\{to\}/g,()=>draftView.to)}
+function popBalloon(p){
+  if(p.classList.contains("popped"))return;p.classList.add("popped");poppedN++;
+  const sl=p.closest(".slide"),cx=p.offsetLeft+p.offsetWidth/2,cy=p.offsetTop+p.offsetHeight*.35,col=p.dataset.c;popSound();
+  for(let k=0;k<18;k++){const e=document.createElement("i");e.style.cssText=`position:absolute;left:${cx}px;top:${cy}px;width:${6+Math.random()*10}px;height:${6+Math.random()*10}px;border-radius:${Math.random()<.5?"50%":"2px"};background:${Math.random()<.3?"#fff":col};z-index:9;pointer-events:none`;sl.appendChild(e);
+    const a=Math.random()*6.28,d=60+Math.random()*140;e.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+30}px) rotate(${Math.random()*540}deg) scale(.2)`,opacity:0}],{duration:700+Math.random()*500,easing:"cubic-bezier(.1,.8,.3,1)"}).onfinish=()=>e.remove()}
+  const t=getComputedStyle(p).transform;p.animate([{transform:t,opacity:1},{transform:t+" scale(1.7)",opacity:0}],{duration:200,fill:"forwards"});
+  const w=$("#wishBox");w.textContent="✨ "+wishText(+p.dataset.i)+" ✨";
+  w.animate([{transform:"scale(.5) rotate(-4deg)",opacity:0},{transform:"scale(1.1)",opacity:1,offset:.6},{transform:"scale(1)",opacity:1}],{duration:600,easing:"ease-out"});
+  if(poppedN>=$$(".balloon",sl).length)setTimeout(()=>{w.textContent="All your wishes are on their way 💌"},2800);
+}
+function startBalloons(sl){
+  stopBalloons();poppedN=0;$$(".balloon",sl).forEach(b=>{b.classList.remove("popped");b.onclick=()=>popBalloon(b)});$("#wishBox").textContent="Tap a balloon…";
+  balT=setTimeout(function auto(){const left=$$(".balloon:not(.popped)",sl);if(!left.length)return;popBalloon(left[Math.floor(Math.random()*left.length)]);balT=setTimeout(auto,3000)},4500);
+}
+function stopBalloons(){clearTimeout(balT)}
+
+const music=new Audio();music.loop=true;music.volume=.85;let musicOK=true;
+music.onerror=()=>{musicOK=false;setMusicUI(false)};
+function setMusicUI(on){const m=$("#mus");if(m)m.classList.toggle("playing",on);const b=$("#musBtn");if(b)b.textContent=on?"❚❚":"▶";const s=$("#musState");if(s)s.textContent=on?"now playing ♪":(musicOK?"tap ▶ to play":"add your MP3 in CONFIG.music.src")}
+function tryPlay(){if(!CONFIG.music.src)return;if(!music.getAttribute("src")){music.src=CONFIG.music.src;musicOK=true}music.play().then(()=>setMusicUI(true)).catch(()=>setMusicUI(false))}
+function pauseMusic(){music.pause();setMusicUI(false)}
+function toggleMusic(){music.paused?tryPlay():pauseMusic()}
+function onEnterExtras(i,last){
+  stopBalloons();
+  if(slides[i].dataset.kind==="balloons")startBalloons(slides[i]);
+  if(!last)pauseMusic();
+  if(last){setTimeout(()=>burst(40),900);if(CONFIG.music.autoplay)tryPlay()}
+}
+
 /* ============================ coupons & price (inside the pay panel) ============================ */
-$("#offerCode").textContent=CONFIG.publicOfferCode;
+$("#offerCode").textContent=CONFIG.publicOfferCode;$("#offerPct").textContent=CONFIG.coupons[CONFIG.publicOfferCode];
 function renderPrice(){
   const disc=Math.round(BASE*percent/100),total=BASE-disc;
   $("#sPrice").textContent=money(BASE);$("#sDiscRow").style.display=percent?"flex":"none";
@@ -443,7 +529,7 @@ async function saveOrder(row){
 }
 $("#payBtn").addEventListener("click",async()=>{
   const total=renderPrice(),btn=$("#payBtn"),d=draft;if(!d)return;
-  const order={id:crypto.randomUUID(),recipient_name:d.to,sender_name:d.from,sender_email:d.email,message:d.message,photos:d.photos,coupon:appliedCode||null,amount_paise:total,razorpay_payment_id:null,status:total>0?"paid":"free"};
+  const order={id:crypto.randomUUID(),recipient_name:d.to,sender_name:d.from,message:d.message,photos:d.photos,coupon:appliedCode||null,amount_paise:total,razorpay_payment_id:null,status:total>0?"paid":"free"};
   btn.disabled=true;
   try{
     if(total>0){
@@ -451,7 +537,7 @@ $("#payBtn").addEventListener("click",async()=>{
       await loadRzp();const rz=CONFIG.razorpay;let order_id;
       if(rz.orderEndpoint){const r=await fetch(rz.orderEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:total,currency:rz.currency,coupon:appliedCode})});order_id=(await r.json()).id}
       await new Promise((resolve,reject)=>{
-        const p=new Razorpay({key:rz.keyId,amount:total,currency:rz.currency,name:rz.businessName,description:rz.description,order_id,prefill:{name:d.from,email:d.email},theme:{color:rz.themeColor},
+        const p=new Razorpay({key:rz.keyId,amount:total,currency:rz.currency,name:rz.businessName,description:rz.description,order_id,prefill:{name:d.from},theme:{color:rz.themeColor},
           handler:r=>{order.razorpay_payment_id=r.razorpay_payment_id;resolve()},modal:{ondismiss:()=>reject(new Error("cancelled"))}});
         p.on("payment.failed",()=>reject(new Error("Payment failed. Please try again.")));p.open()});
     }
@@ -460,7 +546,7 @@ $("#payBtn").addEventListener("click",async()=>{
   btn.disabled=false;
 });
 let giftLink="";
-function finish(o){
+function finish(o){pauseMusic();
   const base=CONFIG.giftSiteUrl||(location.origin+location.pathname);giftLink=`${base}?id=${o.id}`;
   $("#viewer").classList.add("hide");sheet.classList.remove("open");$("#doneView").classList.remove("hide");window.scrollTo(0,0);
   $("#doneTxt").textContent=`Your gift for ${o.recipient_name} is live${o.status==="free"?"":" — payment received"}. Share the link or let them scan the QR code:`;
@@ -489,9 +575,6 @@ $("#againBtn").onclick=()=>{location.href=location.pathname};
 /* ============================ decor ============================ */
 const Lb=$("#lights");for(let i=0;i<30;i++){const b=document.createElement("i");b.style.color=["#ff3b4f","#ffd84a","#3ddc84","#4aa8ff","#ff8ad4"][i%5];b.style.animationDelay=(i%5)*.3+"s";Lb.appendChild(b)}
 $$(".fld,h1,.sub,.main-btn,.note").forEach((el,i)=>{const a=Math.random()*6.28,d=300+Math.random()*400;el.animate([{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*40-20}deg) scale(${Math.random()<.5?.3:1.8})`,opacity:0},{transform:"none",opacity:1}],{duration:1100+Math.random()*400,delay:i*90,easing:"cubic-bezier(.2,1.25,.35,1)",fill:"backwards"})});
-(function(){const c=$("#snow"),x=c.getContext("2d");let W,H;const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener("resize",rs);
-  const f=[...Array(90)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.4+Math.random()*1.1,w:Math.random()*6}));
-  (function loop(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";f.forEach(s=>{s.y+=s.v;s.w+=.02;s.x+=Math.sin(s.w)*.6;if(s.y>H+5){s.y=-5;s.x=Math.random()*W}x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill()});requestAnimationFrame(loop)})()})();
 </script>
 </body>
 </html>
