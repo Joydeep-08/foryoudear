@@ -109,6 +109,9 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
 .sticker img{width:100%;height:100%;object-fit:contain}
 .deco img{width:110px}
 .mus .vinyl img{width:58px;display:block}
+#openGift{position:fixed;inset:0;z-index:60;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 40%,#7a1030,#2a030d);color:#fff;font:400 48px var(--script)}
+#openGift img{width:min(240px,60vw);animation:breathe 3s ease-in-out infinite}
+#openGift small{font:15px var(--type);color:#ffd9e0}
 </style>
 </head>
 <body>
@@ -258,11 +261,11 @@ const CONFIG = {
   /* ---------- MUSIC (plays on the last slide) ----------
      HARD-CODE YOUR MP3 HERE: put the file next to index.html (e.g. music.mp3)
      or use a full URL. Leave src "" to hide the player. */
-  music: { src: "music.mp3", title: "Our Christmas Song", autoplay: true },
+  music: { src: "song.mp3", title: "Our Christmas Song", autoplay: true },
 
   /* ---------- GIF SLIDES ---------- */
   gifs: [
-    { src: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWxqdmtraTIwMWx2dG1hbjJkOHpwejIxYXNhMncxdG95MjhteG00NCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ce8i6RZWagXTYFY3jx/giphy.gif", caption: "a little something to make you smile" },
+    { src: "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cXNoYW80OTU5NGFxaDkwOG04cHY1ODQ0Nm14dWFtbDZqaGZydmk0OCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/dXtpREchVgDiEWp1TA/giphy.gif", caption: "a little something to make you smile" },
     { src: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWxqdmtraTIwMWx2dG1hbjJkOHpwejIxYXNhMncxdG95MjhteG00NCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/KyXefl39CoZWWj21w1/giphy.gif", caption: "and one more, because you deserve it" }
   ],
 
@@ -359,7 +362,7 @@ function validate(){
 $("#form").addEventListener("submit",e=>{
   e.preventDefault();if(!validate()){toast("Please fix the highlighted fields.");return}
   draft={to:$("#to").value.trim(),from:$("#from").value.trim(),message:$("#text").value.trim(),photos:photos.filter(Boolean).map(p=>p.url)};
-  openViewer(draft,"preview");
+  openViewer(draft,"preview");tryPlay();
 });
 
 /* ============================ website viewer ============================ */
@@ -455,7 +458,7 @@ function tryPlay(){if(!CONFIG.music.src)return;if(!music.getAttribute("src")){mu
 function pauseMusic(){music.pause();setMusicUI(false)}
 function toggleMusic(){music.paused?tryPlay():pauseMusic()}
 function onEnterExtras(i,last){
-  if(!last)pauseMusic();
+  
   if(last){setTimeout(()=>burst(40),900);if(CONFIG.music.autoplay)tryPlay()}
 }
 
@@ -534,7 +537,11 @@ $("#againBtn").onclick=()=>{location.href=location.pathname};
     else g=(JSON.parse(localStorage.getItem("xmas_gifts")||"{}"))[id];
   }catch(e){}
   if(!g||!Array.isArray(g.photos)){toast("This gift link wasn't found.");return}
-  openViewer({to:g.recipient_name,from:g.sender_name,message:g.message,photos:g.photos},"view");
+  const o=document.createElement("button");o.type="button";o.id="openGift";
+  o.innerHTML=`<img data-art="gift" alt=""><span></span><small>tap to open</small>`;
+  o.querySelector("span").textContent=`A gift for ${g.recipient_name}`;
+  o.onclick=()=>{o.remove();openViewer({to:g.recipient_name,from:g.sender_name,message:g.message,photos:g.photos},"view");tryPlay()};
+  $("#formView").classList.add("hide");document.body.appendChild(o);
 })();
 
 /* ============================ decor ============================ */
