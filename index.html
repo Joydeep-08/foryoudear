@@ -557,5 +557,6 @@ $("#againBtn").onclick=()=>{location.href=location.pathname};
 const Lb=$("#lights");for(let i=0;i<30;i++){const b=document.createElement("i");b.style.color=["#ff3b4f","#ffd84a","#3ddc84","#4aa8ff","#ff8ad4"][i%5];b.style.animationDelay=(i%5)*.3+"s";Lb.appendChild(b)}
 $$(".fld,h1,.sub,.main-btn,.note").forEach((el,i)=>{const a=Math.random()*6.28,d=300+Math.random()*400;el.animate([{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*40-20}deg) scale(${Math.random()<.5?.3:1.8})`,opacity:0},{transform:"none",opacity:1}],{duration:1100+Math.random()*400,delay:i*90,easing:"cubic-bezier(.2,1.25,.35,1)",fill:"backwards"})});
 </script>
+ <script src="snowglobe.js"></script>
 </body>
 </html>
