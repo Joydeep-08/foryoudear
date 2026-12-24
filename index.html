@@ -130,6 +130,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
   <span class="deco" style="left:0;top:70px"><img class="" data-art="bells" alt=""></span><span class="deco" style="right:3%;top:90px;animation-delay:-1s"><img class="" data-art="gift" alt=""></span>
   <h1>Send a Christmas Gift</h1>
   <p class="sub">✦ A LITTLE WEBSITE, MADE JUST FOR THEM ✦</p>
+  <div class="acts" id="myGifts" style="margin-bottom:14px"></div>
   <form class="card" id="form" novalidate>
     <div class="row">
       <div class="fld"><label for="to">Who is it for? <small>(their name)</small></label><input id="to" maxlength="40" placeholder="e.g. Aanya" autocomplete="off"><div class="err" id="eTo"></div></div>
@@ -180,6 +181,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.5;font-family:var(--type
     <p id="doneTxt" style="font-size:18px;margin-top:6px"></p>
     <div id="qr"></div>
     <div class="link" id="doneLink"></div>
+    <p class="note" style="margin:0 0 12px">Copy the link or download the QR to keep it safe.</p>
     <div class="acts"><button class="btn ghost" id="copyBtn" type="button">Copy link</button><button class="btn ghost" id="dlBtn" type="button">Download QR</button><button class="btn ai" id="openBtn" type="button">Open gift</button><button class="btn ghost" id="againBtn" type="button">Send another</button></div>
   </div>
 </main>
@@ -509,11 +511,18 @@ $("#payBtn").addEventListener("click",async()=>{
           handler:r=>{order.razorpay_payment_id=r.razorpay_payment_id;resolve()},modal:{ondismiss:()=>reject(new Error("cancelled"))}});
         p.on("payment.failed",()=>reject(new Error("Payment failed. Please try again.")));p.open()});
     }
-    await saveOrder(order);finish(order);
+    await saveOrder(order);remember(order);finish(order);
   }catch(err){if(err&&err.message&&err.message!=="cancelled")toast(err.message)}
   btn.disabled=false;
 });
 let giftLink="";
+function myGifts(){try{return JSON.parse(localStorage.getItem("xmas_my_gifts")||"[]")}catch(e){return[]}}
+function remember(o){try{localStorage.setItem("xmas_my_gifts",JSON.stringify([{id:o.id,recipient_name:o.recipient_name,status:o.status},...myGifts()].slice(0,10)))}catch(e){}}
+function listGifts(){
+  const box=$("#myGifts");box.innerHTML="";
+  myGifts().forEach(o=>{const b=document.createElement("button");b.type="button";b.className="btn ghost";b.textContent=`Link & QR for ${o.recipient_name}`;b.onclick=()=>finish(o);box.appendChild(b)});
+}
+if(!new URLSearchParams(location.search).get("id"))listGifts();
 function finish(o){pauseMusic();
   const base=CONFIG.giftSiteUrl||(location.origin+location.pathname);giftLink=`${base}?id=${o.id}`;
   $("#viewer").classList.add("hide");sheet.classList.remove("open");$("#doneView").classList.remove("hide");window.scrollTo(0,0);
@@ -525,7 +534,7 @@ function finish(o){pauseMusic();
 }
 $("#copyBtn").onclick=()=>navigator.clipboard.writeText(giftLink).then(()=>toast("Link copied 🎁")).catch(()=>toast("Select the link and copy it."));
 $("#dlBtn").onclick=()=>{const c=$("#qr canvas");if(!c){toast("QR not ready.");return}const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="christmas-gift-qr.png";a.click()};
-$("#openBtn").onclick=()=>{location.href=giftLink};
+$("#openBtn").onclick=()=>{window.open(giftLink,"_blank")};
 $("#againBtn").onclick=()=>{location.href=location.pathname};
 
 /* ============================ viewing a gift by its unique link ============================ */
